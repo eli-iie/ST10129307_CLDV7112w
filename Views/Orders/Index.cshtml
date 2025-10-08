@@ -4,7 +4,22 @@
 }
 
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2><i class="fas fa-list me-2"></i>Orders (Azure Queue Storage)</h2>
+    <div>
+        <h2><i class="fas fa-list me-2"></i>Orders (Azure Queue Storage)</h2>
+        @if (ViewBag.DataSource != null)
+        {
+            <small class="text-muted">
+                <i class="fas fa-info-circle"></i> Data Source: 
+                <span class="badge @(ViewBag.DataSource.ToString().Contains("Azure Functions") ? "bg-success" : "bg-warning")">
+                    @ViewBag.DataSource
+                </span>
+                @if (ViewBag.UseAzureFunctions == true)
+                {
+                    <span class="text-success">✓ Azure Functions Integration Enabled</span>
+                }
+            </small>
+        }
+    </div>
     <div>
         <a asp-action="ProcessNext" class="btn btn-warning me-2">
             <i class="fas fa-cog"></i> Process Next Order

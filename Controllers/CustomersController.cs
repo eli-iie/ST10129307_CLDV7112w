@@ -7,16 +7,64 @@ namespace AzureStorageSolution.Controllers
     public class CustomersController : Controller
     {
         private readonly TableStorageService _tableStorageService;
+        private readonly AzureFunctionsService _azureFunctionsService;
+        private readonly IConfiguration _configuration;
+        private readonly ILogger<CustomersController> _logger;
 
-        public CustomersController(TableStorageService tableStorageService)
+        public CustomersController(
+            TableStorageService tableStorageService, 
+            AzureFunctionsService azureFunctionsService,
+            IConfiguration configuration,
+            ILogger<CustomersController> logger)
         {
             _tableStorageService = tableStorageService;
+            _azureFunctionsService = azureFunctionsService;
+            _configuration = configuration;
+            _logger = logger;
         }
 
         public async Task<IActionResult> Index()
         {
-            var customers = await _tableStorageService.GetAllCustomersAsync();
-            return View(customers);
+                try
+                {
+                    // Try Azure Functions first, fallback to direct storage
+                    var useAzureFunctions = _configuration.GetValue<bool>("Features:UseAzureFunctions", false);
+                    
+                    IEnumerable<Customer> customers;
+                    string dataSource;
+
+                    if (useAzureFunctions)
+                    {
+                        var functionsHealthy = await _azureFunctionsService.IsHealthyAsync();
+                        if (functionsHealthy)
+                        {
+                            customers = await _azureFunctionsService.GetCustomersViaFunctionsAsync();
+                            dataSource = "Azure Functions API";
+                            _logger.LogInformation("Retrieved customers via Azure Functions");
+                        }
+                        else
+                        {
+                            customers = await _tableStorageService.GetAllCustomersAsync();
+                            dataSource = "Direct Azure Storage (Functions unavailable)";
+                            _logger.LogWarning("Azure Functions unavailable, using direct storage");
+                        }
+                    }
+                    else
+                    {
+                        customers = await _tableStorageService.GetAllCustomersAsync();
+                        dataSource = "Direct Azure Storage";
+                    }
+
+                    ViewBag.DataSource = dataSource;
+                    ViewBag.UseAzureFunctions = useAzureFunctions;
+                    return View(customers);
+                }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving customers");
+                TempData["Error"] = "Error retrieving customers. Please try again.";
+                return View(new List<Customer>());
+            }
         }
 
         public IActionResult Create()

@@ -28,7 +28,7 @@ namespace AzureFunctions
 
         [Function("GetAllLogs")]
         public async Task<HttpResponseData> GetAllLogs(
-            [HttpTrigger(AuthorizationLevel.Function, "get", Route = "logs")] HttpRequestData req)
+            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "logs")] HttpRequestData req)
         {
             var logFiles = new List<LogFile>();
             
@@ -61,7 +61,7 @@ namespace AzureFunctions
 
         [Function("GetLog")]
         public async Task<HttpResponseData> GetLog(
-            [HttpTrigger(AuthorizationLevel.Function, "get", Route = "logs/{fileName}")] HttpRequestData req,
+            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "logs/{fileName}")] HttpRequestData req,
             string fileName)
         {
             try
@@ -101,7 +101,7 @@ namespace AzureFunctions
 
         [Function("UploadLog")]
         public async Task<HttpResponseData> UploadLog(
-            [HttpTrigger(AuthorizationLevel.Function, "post", Route = "logs")] HttpRequestData req)
+            [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "logs")] HttpRequestData req)
         {
             var requestBody = await JsonSerializer.DeserializeAsync<LogFileUploadRequest>(req.Body);
             if (requestBody == null || string.IsNullOrEmpty(requestBody.FileName) || string.IsNullOrEmpty(requestBody.Content))
@@ -137,7 +137,7 @@ namespace AzureFunctions
 
         [Function("DeleteLog")]
         public async Task<HttpResponseData> DeleteLog(
-            [HttpTrigger(AuthorizationLevel.Function, "delete", Route = "logs/{fileName}")] HttpRequestData req,
+            [HttpTrigger(AuthorizationLevel.Anonymous, "delete", Route = "logs/{fileName}")] HttpRequestData req,
             string fileName)
         {
             var fileClient = _directoryClient.GetFileClient(fileName);

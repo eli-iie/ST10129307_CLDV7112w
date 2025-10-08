@@ -1,0 +1,228 @@
+@model dynamic
+@{
+    ViewData["Title"] = "Data Source Comparison";
+}
+
+<div class="container mt-4">
+    <h2>Data Source Comparison</h2>
+    <p class="lead">Comparing data from Direct Azure Storage vs Azure Functions API</p>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <!-- Status Overview -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card border-primary">
+                <div class="card-header bg-primary text-white">
+                    <h5><i class="fas fa-database"></i> Direct Azure Storage</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Status:</strong> <span class="badge badge-success">Active</span></p>
+                    <p><strong>Method:</strong> Azure SDK (TableStorageService)</p>
+                    <p><strong>Performance:</strong> Fast, Direct Connection</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-info">
+                <div class="card-header bg-info text-white">
+                    <h5><i class="fas fa-cloud"></i> Azure Functions API</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Status:</strong> 
+                        @if (Model?.FunctionsHealthy == true)
+                        {
+                            <span class="badge badge-success">Healthy</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-warning">Unavailable</span>
+                        }
+                    </p>
+                    <p><strong>Method:</strong> HTTP REST API</p>
+                    <p><strong>Performance:</strong> Network Dependent</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model?.FunctionsHealthy == true)
+    {
+        <!-- Data Comparison Tables -->
+        <div class="row">
+            <!-- Customers Comparison -->
+            <div class="col-12 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-users"></i> Customers Data Comparison</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Direct Storage (@(Model?.DirectCustomers?.Count ?? 0) records)</h6>
+                                @if (Model?.DirectCustomers?.Count > 0)
+                                {
+                                    <div class="table-responsive">
+                                        <table class="table table-sm">
+                                            <thead>
+                                                <tr>
+                                                    <th>Name</th>
+                                                    <th>Email</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach (var customer in Model.DirectCustomers.Take(5))
+                                                {
+                                                    <tr>
+                                                        <td>@customer.FirstName @customer.LastName</td>
+                                                        <td>@customer.Email</td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <p class="text-muted">No customers found</p>
+                                }
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Functions API (@(Model?.FunctionsCustomers?.Count ?? 0) records)</h6>
+                                @if (Model?.FunctionsCustomers?.Count > 0)
+                                {
+                                    <div class="table-responsive">
+                                        <table class="table table-sm">
+                                            <thead>
+                                                <tr>
+                                                    <th>Name</th>
+                                                    <th>Email</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach (var customer in Model.FunctionsCustomers.Take(5))
+                                                {
+                                                    <tr>
+                                                        <td>@customer.FirstName @customer.LastName</td>
+                                                        <td>@customer.Email</td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <p class="text-muted">No customers found</p>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Summary -->
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h6><i class="fas fa-box"></i> Products</h6>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Functions API:</strong> @(Model?.FunctionsProducts?.Count ?? 0) products</p>
+                        @if (Model?.FunctionsProducts?.Count > 0)
+                        {
+                            <small class="text-muted">Latest: @Model.FunctionsProducts.FirstOrDefault()?.Name</small>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Summary -->
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h6><i class="fas fa-shopping-cart"></i> Orders</h6>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Functions API:</strong> @(Model?.FunctionsOrders?.Count ?? 0) orders</p>
+                        @if (Model?.FunctionsOrders?.Count > 0)
+                        {
+                            <small class="text-muted">Recent activity detected</small>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logs Summary -->
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h6><i class="fas fa-file-alt"></i> Logs</h6>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Functions API:</strong> @(Model?.FunctionsLogs?.Count ?? 0) log files</p>
+                        @if (Model?.FunctionsLogs?.Count > 0)
+                        {
+                            <small class="text-muted">Log system operational</small>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Architecture Explanation -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card border-success">
+                    <div class="card-header bg-success text-white">
+                        <h5><i class="fas fa-info-circle"></i> Architecture Insights</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Same Data, Different Access Paths</h6>
+                                <ul>
+                                    <li>Both systems access the same Azure Storage Account: <code>st10129307cldv</code></li>
+                                    <li>Direct Storage uses Azure SDK for immediate access</li>
+                                    <li>Functions API provides REST endpoints for external consumption</li>
+                                    <li>Data consistency is maintained across both access methods</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>When to Use Each Approach</h6>
+                                <ul>
+                                    <li><strong>Direct Storage:</strong> Internal web app operations</li>
+                                    <li><strong>Functions API:</strong> Mobile apps, external integrations</li>
+                                    <li><strong>Hybrid:</strong> Use both depending on the scenario</li>
+                                    <li><strong>Scalability:</strong> Functions can handle varying loads automatically</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            <h5><i class="fas fa-exclamation-triangle"></i> Azure Functions Unavailable</h5>
+            <p>The Azure Functions API is currently unavailable. This could be due to:</p>
+            <ul>
+                <li>Functions app is not running</li>
+                <li>Network connectivity issues</li>
+                <li>Configuration problems</li>
+            </ul>
+            <p>The web application continues to work using direct Azure Storage access.</p>
+        </div>
+    }
+
+    <div class="mt-4">
+        <a href="@Url.Action("Index")" class="btn btn-primary">Back to Demo</a>
+    </div>
+</div>

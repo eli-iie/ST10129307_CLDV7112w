@@ -9,7 +9,6 @@ using AzureStorageSolution.Models;
 using Microsoft.Extensions.Logging;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
-
 using Microsoft.Azure.Functions.Worker.Extensions.Http;
 
 namespace AzureFunctions
@@ -50,8 +49,8 @@ namespace AzureFunctions
         }
 
         [Function("GetAllCustomers")]
-        async Task<HttpResponseData> GetAllCustomers(
-            [HttpTrigger(AuthorizationLevel.Function, "get", Route = "customers")] HttpRequestData req)
+        public async Task<HttpResponseData> GetAllCustomers(
+            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "customers")] HttpRequestData req)
         {
             _logger.LogInformation("Getting all customers");
             
@@ -77,8 +76,8 @@ namespace AzureFunctions
         }
 
         [Function("GetCustomer")]
-        async Task<HttpResponseData> GetCustomer(
-            [HttpTrigger(AuthorizationLevel.Function, "get", Route = "customers/{partitionKey}/{rowKey}")] HttpRequestData req,
+        public async Task<HttpResponseData> GetCustomer(
+            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "customers/{partitionKey}/{rowKey}")] HttpRequestData req,
             string partitionKey,
             string rowKey)
         {
@@ -104,12 +103,12 @@ namespace AzureFunctions
                 var response = req.CreateResponse(HttpStatusCode.InternalServerError);
                 await response.WriteAsJsonAsync(new { error = ex.Message });
                 return response;
+            }
         }
-	}
 
         [Function("CreateCustomer")]
-        async Task<HttpResponseData> CreateCustomer(
-            [HttpTrigger(AuthorizationLevel.Function, "post", Route = "customers")] HttpRequestData req)
+        public async Task<HttpResponseData> CreateCustomer(
+            [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "customers")] HttpRequestData req)
         {
             _logger.LogInformation("Creating new customer");
 
@@ -143,8 +142,8 @@ namespace AzureFunctions
 	}
 
         [Function("UpdateCustomer")]
-        async Task<HttpResponseData> UpdateCustomer(
-            [HttpTrigger(AuthorizationLevel.Function, "put", Route = "customers/{partitionKey}/{rowKey}")] HttpRequestData req,
+        public async Task<HttpResponseData> UpdateCustomer(
+            [HttpTrigger(AuthorizationLevel.Anonymous, "put", Route = "customers/{partitionKey}/{rowKey}")] HttpRequestData req,
             string partitionKey,
             string rowKey)
         {
@@ -181,8 +180,8 @@ namespace AzureFunctions
 	}
 
         [Function("DeleteCustomer")]
-        async Task<HttpResponseData> DeleteCustomer(
-            [HttpTrigger(AuthorizationLevel.Function, "delete", Route = "customers/{partitionKey}/{rowKey}")] HttpRequestData req,
+        public async Task<HttpResponseData> DeleteCustomer(
+            [HttpTrigger(AuthorizationLevel.Anonymous, "delete", Route = "customers/{partitionKey}/{rowKey}")] HttpRequestData req,
             string partitionKey,
             string rowKey)
         {

@@ -23,7 +23,7 @@ namespace AzureFunctions
 
         [Function("GetAllOrders")]
         public async Task<HttpResponseData> GetAllOrders(
-            [HttpTrigger(AuthorizationLevel.Function, "get", Route = "orders")] HttpRequestData req)
+            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "orders")] HttpRequestData req)
         {
             var orders = new List<OrderMessage>();
             var messages = await _queueClient.PeekMessagesAsync(maxMessages: 32);
@@ -54,7 +54,7 @@ namespace AzureFunctions
 
         [Function("SendOrder")]
         public async Task<HttpResponseData> SendOrder(
-            [HttpTrigger(AuthorizationLevel.Function, "post", Route = "orders")] HttpRequestData req)
+            [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "orders")] HttpRequestData req)
         {
             var order = await JsonSerializer.DeserializeAsync<OrderMessage>(req.Body);
             if (order == null)
@@ -75,7 +75,7 @@ namespace AzureFunctions
 
         [Function("ReceiveOrder")]
         public async Task<HttpResponseData> ReceiveOrder(
-            [HttpTrigger(AuthorizationLevel.Function, "post", Route = "orders/process")] HttpRequestData req)
+            [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "orders/process")] HttpRequestData req)
         {
             var messages = await _queueClient.ReceiveMessagesAsync(maxMessages: 1);
             if (messages.Value.Length > 0)
@@ -101,7 +101,7 @@ namespace AzureFunctions
 
         [Function("GetQueueStatus")]
         public async Task<HttpResponseData> GetQueueStatus(
-            [HttpTrigger(AuthorizationLevel.Function, "get", Route = "orders/status")] HttpRequestData req)
+            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "orders/status")] HttpRequestData req)
         {
             var properties = await _queueClient.GetPropertiesAsync();
             var response = req.CreateResponse(HttpStatusCode.OK);

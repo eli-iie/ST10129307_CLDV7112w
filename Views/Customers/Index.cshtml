@@ -4,7 +4,22 @@
 }
 
 <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2><i class="fas fa-table me-2"></i>Customers (Azure Table Storage)</h2>
+    <div>
+        <h2><i class="fas fa-table me-2"></i>Customers (Azure Table Storage)</h2>
+        @if (ViewBag.DataSource != null)
+        {
+            <small class="text-muted">
+                <i class="fas fa-info-circle"></i> Data Source: 
+                <span class="badge @(ViewBag.DataSource.ToString().Contains("Azure Functions") ? "bg-success" : "bg-primary")">
+                    @ViewBag.DataSource
+                </span>
+                @if (ViewBag.UseAzureFunctions == true)
+                {
+                    <span class="text-success">✓ Azure Functions Integration Enabled</span>
+                }
+            </small>
+        }
+    </div>
     <a asp-action="Create" class="btn btn-primary">
         <i class="fas fa-plus"></i> Add New Customer
     </a>

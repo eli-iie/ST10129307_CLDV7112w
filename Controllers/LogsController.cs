@@ -7,16 +7,64 @@ namespace AzureStorageSolution.Controllers
     public class LogsController : Controller
     {
         private readonly FileStorageService _fileStorageService;
+        private readonly AzureFunctionsService _azureFunctionsService;
+        private readonly IConfiguration _configuration;
+        private readonly ILogger<LogsController> _logger;
 
-        public LogsController(FileStorageService fileStorageService)
+        public LogsController(
+            FileStorageService fileStorageService,
+            AzureFunctionsService azureFunctionsService,
+            IConfiguration configuration,
+            ILogger<LogsController> logger)
         {
             _fileStorageService = fileStorageService;
+            _azureFunctionsService = azureFunctionsService;
+            _configuration = configuration;
+            _logger = logger;
         }
 
         public async Task<IActionResult> Index()
         {
-            var logFiles = await _fileStorageService.GetAllLogFilesAsync();
-            return View(logFiles);
+            try
+            {
+                // Try Azure Functions first, fallback to direct storage
+                var useAzureFunctions = _configuration.GetValue<bool>("Features:UseAzureFunctions", false);
+                
+                IEnumerable<LogFile> logFiles;
+                string dataSource;
+
+                if (useAzureFunctions)
+                {
+                    var functionsHealthy = await _azureFunctionsService.IsHealthyAsync();
+                    if (functionsHealthy)
+                    {
+                        logFiles = await _azureFunctionsService.GetLogsViaFunctionsAsync();
+                        dataSource = "Azure Functions API";
+                        _logger.LogInformation("Retrieved log files via Azure Functions");
+                    }
+                    else
+                    {
+                        logFiles = await _fileStorageService.GetAllLogFilesAsync();
+                        dataSource = "Direct Azure Storage (Functions unavailable)";
+                        _logger.LogWarning("Azure Functions unavailable, using direct storage");
+                    }
+                }
+                else
+                {
+                    logFiles = await _fileStorageService.GetAllLogFilesAsync();
+                    dataSource = "Direct Azure Storage";
+                }
+
+                ViewBag.DataSource = dataSource;
+                ViewBag.UseAzureFunctions = useAzureFunctions;
+                return View(logFiles);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving log files");
+                TempData["Error"] = "Error retrieving log files. Please try again.";
+                return View(new List<LogFile>());
+            }
         }
 
         public IActionResult Create()

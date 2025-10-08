@@ -89,8 +89,8 @@ namespace AzureFunctions
         }
 
         [Function("GetAllProducts")]
-        async Task<HttpResponseData> GetAllProducts(
-            [HttpTrigger(AuthorizationLevel.Function, "get", Route = "products")] HttpRequestData req)
+        public async Task<HttpResponseData> GetAllProducts(
+            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "products")] HttpRequestData req)
         {
             _logger.LogInformation("Getting all products");
             
@@ -120,8 +120,8 @@ namespace AzureFunctions
         
 
         [Function("GetProduct")]
-        async Task<HttpResponseData> GetProduct(
-            [HttpTrigger(AuthorizationLevel.Function, "get", Route = "products/{id}")] HttpRequestData req,
+        public async Task<HttpResponseData> GetProduct(
+            [HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "products/{id}")] HttpRequestData req,
             string id)
         {
             if (string.IsNullOrWhiteSpace(id))
@@ -159,8 +159,8 @@ namespace AzureFunctions
         }
 
         [Function("UploadProduct")]
-        async Task<HttpResponseData> UploadProduct(
-            [HttpTrigger(AuthorizationLevel.Function, "post", Route = "products")] HttpRequestData req)
+        public async Task<HttpResponseData> UploadProduct(
+            [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "products")] HttpRequestData req)
         {
             _logger.LogInformation("Processing product upload request");
 
@@ -230,8 +230,8 @@ namespace AzureFunctions
 
 
         [Function("DeleteProduct")]
-        async Task<HttpResponseData> DeleteProduct(
-            [HttpTrigger(AuthorizationLevel.Function, "delete", Route = "products/{id}")] HttpRequestData req,
+        public async Task<HttpResponseData> DeleteProduct(
+            [HttpTrigger(AuthorizationLevel.Anonymous, "delete", Route = "products/{id}")] HttpRequestData req,
             string id)
         {
             if (string.IsNullOrWhiteSpace(id))

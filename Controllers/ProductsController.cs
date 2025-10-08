@@ -7,16 +7,64 @@ namespace AzureStorageSolution.Controllers
     public class ProductsController : Controller
     {
         private readonly BlobStorageService _blobStorageService;
+        private readonly AzureFunctionsService _azureFunctionsService;
+        private readonly IConfiguration _configuration;
+        private readonly ILogger<ProductsController> _logger;
 
-        public ProductsController(BlobStorageService blobStorageService)
+        public ProductsController(
+            BlobStorageService blobStorageService,
+            AzureFunctionsService azureFunctionsService,
+            IConfiguration configuration,
+            ILogger<ProductsController> logger)
         {
             _blobStorageService = blobStorageService;
+            _azureFunctionsService = azureFunctionsService;
+            _configuration = configuration;
+            _logger = logger;
         }
 
         public async Task<IActionResult> Index()
         {
-            var products = await _blobStorageService.GetAllProductsAsync();
-            return View(products);
+            try
+            {
+                // Try Azure Functions first, fallback to direct storage
+                var useAzureFunctions = _configuration.GetValue<bool>("Features:UseAzureFunctions", false);
+                
+                IEnumerable<Product> products;
+                string dataSource;
+
+                if (useAzureFunctions)
+                {
+                    var functionsHealthy = await _azureFunctionsService.IsHealthyAsync();
+                    if (functionsHealthy)
+                    {
+                        products = await _azureFunctionsService.GetProductsViaFunctionsAsync();
+                        dataSource = "Azure Functions API";
+                        _logger.LogInformation("Retrieved products via Azure Functions");
+                    }
+                    else
+                    {
+                        products = await _blobStorageService.GetAllProductsAsync();
+                        dataSource = "Direct Azure Storage (Functions unavailable)";
+                        _logger.LogWarning("Azure Functions unavailable, using direct storage");
+                    }
+                }
+                else
+                {
+                    products = await _blobStorageService.GetAllProductsAsync();
+                    dataSource = "Direct Azure Storage";
+                }
+
+                ViewBag.DataSource = dataSource;
+                ViewBag.UseAzureFunctions = useAzureFunctions;
+                return View(products);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving products");
+                TempData["Error"] = "Error retrieving products. Please try again.";
+                return View(new List<Product>());
+            }
         }
 
         public IActionResult Create()
