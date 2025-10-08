@@ -68,7 +68,7 @@ This project fulfills the requirements for CLDV7112 Cloud Development Project 1:
 ## Configuration and Security 🔐
 
 ### Important Security Note
-**⚠️ All configuration files containing connection strings are excluded from version control for security purposes.**
+**⚠️ ALL configuration files containing connection strings are excluded from version control for security purposes.**
 
 The following files are in `.gitignore` and must be created locally:
 - `appsettings.json`
@@ -77,67 +77,14 @@ The following files are in `.gitignore` and must be created locally:
 - `AzureFunctions/local.settings.json`
 - `ST10129307_CLDV7112W_Project2.md` (submission document)
 
-### Configuration Setup
+### Configuration Setup Instructions
 
 #### 1. Main Application Configuration
-Create `appsettings.json` with the following structure:
-```json
-{
-  "ConnectionStrings": {
-    "AzureStorage": "DefaultEndpointsProtocol=https;AccountName=st10129307cldv;AccountKey=YOUR_STORAGE_KEY;EndpointSuffix=core.windows.net",
-    "SqlDatabase": "Server=tcp:st10129307abcstore.database.windows.net,1433;Initial Catalog=st10129307ABCStore;Persist Security Info=False;User ID=YOUR_USERNAME;Password=YOUR_PASSWORD;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;"
-  },
-  "Features": {
-    "UseAzureFunctions": true
-  },
-  "AzureFunctions": {
-    "BaseUrl": "https://st10129307-functions.azurewebsites.net"
-  },
-  "Logging": {
-    "LogLevel": {
-      "Default": "Information",
-      "Microsoft.AspNetCore": "Warning"
-    }
-  },
-  "AllowedHosts": "*"
-}
-```
+You need to create these configuration files locally. See the templates and detailed instructions in the sections below.
 
-#### 2. Development Configuration  
-Create `appsettings.Development.json`:
-```json
-{
-  "ConnectionStrings": {
-    "AzureStorage": "UseDevelopmentStorage=true",
-    "SqlDatabase": "Server=(localdb)\\mssqllocaldb;Database=ABCStore;Trusted_Connection=true;MultipleActiveResultSets=true"
-  },
-  "Features": {
-    "UseAzureFunctions": false
-  },
-  "AzureFunctions": {
-    "BaseUrl": "http://localhost:7071"
-  },
-  "Logging": {
-    "LogLevel": {
-      "Default": "Information",
-      "Microsoft.AspNetCore": "Warning"
-    }
-  }
-}
-```
-
-#### 3. Azure Functions Configuration
-Create `AzureFunctions/local.settings.json`:
-```json
-{
-  "IsEncrypted": false,
-  "Values": {
-    "AzureWebJobsStorage": "DefaultEndpointsProtocol=https;AccountName=st10129307cldv;AccountKey=YOUR_STORAGE_KEY;EndpointSuffix=core.windows.net",
-    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
-    "AZURE_STORAGE_CONNECTION_STRING": "DefaultEndpointsProtocol=https;AccountName=st10129307cldv;AccountKey=YOUR_STORAGE_KEY;EndpointSuffix=core.windows.net"
-  }
-}
-```
+#### 2. Azure Functions Configuration  
+For Azure Functions setup and configuration, see the dedicated documentation:
+**📁 [AzureFunctions/README.md](AzureFunctions/README.md)**
 
 ### Required Azure Resources
 
@@ -162,12 +109,7 @@ Create `AzureFunctions/local.settings.json`:
 - **OS:** Windows
 - **Hosting Plan:** Consumption (Serverless)
 
-**Deployed Functions:**
-- **Table Storage:** 5 functions (GetAllCustomers, GetCustomer, CreateCustomer, UpdateCustomer, DeleteCustomer)
-- **Blob Storage:** 4 functions (GetAllProducts, UploadProduct, DeleteProduct, GetProduct)
-- **Queue Storage:** 4 functions (SendOrder, ReceiveOrder, GetAllOrders, GetQueueStatus)
-- **File Storage:** 4 functions (GetAllLogs, UploadLog, DeleteLog, GetLog)
-- **Utility:** 1 function (HelloWorld for health checks)
+**For detailed Azure Functions documentation, see**: [AzureFunctions/README.md](AzureFunctions/README.md)
 
 #### Azure App Service Details
 - **Name:** `st10129307`
@@ -175,6 +117,56 @@ Create `AzureFunctions/local.settings.json`:
 - **Runtime:** .NET 9
 - **OS:** Windows
 - **Pricing Tier:** Free F1
+
+### Configuration File Templates
+
+#### Main Application Configuration (`appsettings.json`)
+```json
+{
+  "ConnectionStrings": {
+    "AzureStorage": "DefaultEndpointsProtocol=https;AccountName=st10129307cldv;AccountKey=YOUR_STORAGE_KEY;EndpointSuffix=core.windows.net",
+    "SqlDatabase": "Server=tcp:st10129307abcstore.database.windows.net,1433;Initial Catalog=st10129307ABCStore;Persist Security Info=False;User ID=YOUR_USERNAME;Password=YOUR_PASSWORD;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;"
+  },
+  "Features": {
+    "UseAzureFunctions": true
+  },
+  "AzureFunctions": {
+    "BaseUrl": "https://st10129307-functions.azurewebsites.net"
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*"
+}
+```
+
+#### Development Configuration (`appsettings.Development.json`)
+```json
+{
+  "ConnectionStrings": {
+    "AzureStorage": "UseDevelopmentStorage=true",
+    "SqlDatabase": "Server=(localdb)\\mssqllocaldb;Database=ABCStore;Trusted_Connection=true;MultipleActiveResultSets=true"
+  },
+  "Features": {
+    "UseAzureFunctions": false
+  },
+  "AzureFunctions": {
+    "BaseUrl": "http://localhost:7071"
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  }
+}
+```
+
+#### Azure Functions Configuration
+**See [AzureFunctions/README.md](AzureFunctions/README.md) for complete Azure Functions configuration instructions.**
 
 ### Environment Variables for Production
 When deploying to Azure App Service, configure these application settings:
@@ -187,12 +179,13 @@ AzureFunctions__BaseUrl = "https://st10129307-functions.azurewebsites.net"
 ```
 
 ### Security Best Practices Applied
-1. ✅ **Configuration files excluded from Git**
+1. ✅ **ALL configuration files excluded from Git**
 2. ✅ **Submission documents excluded from Git**
-3. ✅ **Template files provided for setup**
+3. ✅ **Template examples provided in README**
 4. ✅ **Environment-specific configurations**
 5. ✅ **Azure Managed Identity ready** (can be enabled for production)
 6. ✅ **Connection strings stored in Azure App Service settings**
+7. ✅ **Separate documentation for Azure Functions**
 
 ### Getting Your Connection Strings
 
@@ -203,6 +196,13 @@ AzureFunctions__BaseUrl = "https://st10129307-functions.azurewebsites.net"
    - Navigate to your database → Connection strings → Copy ADO.NET string
 3. **Functions App:**
    - Already configured through Azure deployment
+
+### Project Integration Architecture
+This solution uses a **hybrid architecture**:
+- **Primary**: Azure Functions for scalable, serverless operations
+- **Fallback**: Direct Azure Storage SDK for reliability
+- **Configuration**: Toggle between modes via `Features:UseAzureFunctions`
+- **Health Monitoring**: Automatic failover when Functions unavailable
 
 ### Running the Application
 1. Clone the repository

@@ -2,7 +2,13 @@
 appsettings.json
 appsettings.Development.json
 appsettings.Production.json
+appsettings.*.json
 AzureFunctions/local.settings.json
+AzureFunctions/local.settings.*.json
+
+# All configuration JSON files (security)
+**/appsettings*.json
+**/local.settings*.json
 
 # Submission documents (contains sensitive info)
 ST10129307_CLDV7112W_Project2.md
