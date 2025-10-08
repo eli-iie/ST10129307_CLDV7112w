@@ -1,260 +1,116 @@
-# Sensitive configuration files# Sensitive configuration files# Visual Studio# Exclude sensitive configuration files with connection strings
-
+# Sensitive configuration files with connection strings
 appsettings.json
-
-appsettings.Development.jsonappsettings.json
-
+appsettings.Development.json
 appsettings.Production.json
+AzureFunctions/local.settings.json
 
-AzureFunctions/local.settings.jsonappsettings.Development.json.vs/appsettings.json
+# Submission documents (contains sensitive info)
+ST10129307_CLDV7112W_Project2.md
+**/ST10129307_CLDV7112W_Project*.md
 
-
-
-# Build resultsappsettings.Production.json
-
-bin/
-
-obj/AzureFunctions/local.settings.json*.suoappsettings.Development.json
-
-[Dd]ebug/
-
-[Dd]ebugPublic/
-
-[Rr]elease/
-
-[Rr]eleases/# User-specific files*.userAzureFunctions/local.settings.json
-
-x64/
-
-x86/*.user
-
-[Ww][Ii][Nn]32/
-
-[Aa][Rr][Mm]/*.csproj.user*.userosscache
-
-[Aa][Rr][Mm]64/
-
-bld/*.suo
-
-[Bb]in/
-
-[Oo]bj/*.sln.docstates*.sln.docstates# Build results
-
-[Ll]og/
-
-[Ll]ogs/
-
-
-
-# Visual Studio 2022/2019/2017/2015# Build results[Dd]ebug/
-
+# Visual Studio
 .vs/
-
-*.suobin/
-
+*.suo
 *.user
-
-*.userosscacheobj/# Build results[Dd]ebugPublic/
-
+*.userosscache
 *.sln.docstates
 
-*.userprefs[Dd]ebug/
-
-*.pidb
-
-*.svclog[Dd]ebugPublic/[Dd]ebug/[Rr]elease/
-
-*.scc
-
-*.vspscc[Rr]elease/
-
-*.vssscc
-
-.builds[Rr]eleases/[Dd]ebugPublic/[Rr]eleases/
-
-*.rsuser
-
-*.slnx.sqlitex64/
-
-
-
-# Visual Studio Codex86/[Rr]elease/x64/
-
-.vscode/
-
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
 bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
 
 # User-specific files
+*.rsuser
+*.userprefs
+*.pidb
+*.svclog
+*.scc
 
-*.csproj.user[Bb]in/[Rr]eleases/x86/
-
-*.pubxml.user
-
-[Oo]bj/
-
-# Build results
-
-*_i.c[Ll]og/x64/[Ww][Ii][Nn]32/
-
-*_p.c
-
-*_h.h[Ll]ogs/
-
+# Build files
 *.ilk
-
-*.metax86/[Aa][Rr][Mm]/
-
+*.meta
 *.obj
-
-*.iobj# Visual Studio
-
+*.iobj
 *.pch
-
-*.pdb.vs/[Ww][Ii][Nn]32/[Aa][Rr][Mm]64/
-
+*.pdb
 *.ipdb
-
-*.pgc*.vspscc
-
+*.pgc
 *.pgd
-
-*.rsp*.vssscc[Aa][Rr][Mm]/bld/
-
+*.rsp
 *.sbr
-
-*.tlb.builds
-
+*.tlb
 *.tli
-
-*.tlh*.pidb[Aa][Rr][Mm]64/[Bb]in/
-
+*.tlh
 *.tmp
-
-*.tmp_proj*.svclog
-
+*.tmp_proj
 *_wpftmp.csproj
+*.log
+*.vspscc
+*.vssscc
+.builds
 
-*.log*.sccbld/[Oo]bj/
-
-*.tlog
-
-
-
-# NuGet Packages
-
-*.nupkg# VS Code[Bb]in/[Ll]og/
-
-**/[Pp]ackages/*
-
-!**/[Pp]ackages/build/.vscode/
-
+# NuGet
+packages/
 *.nuget.props
-
-*.nuget.targets[Oo]bj/[Ll]ogs/
-
-project.lock.json
-
-project.fragment.lock.json# NuGet
-
-artifacts/
-
-packages/[Ll]og/
-
-# Azure Functions
-
-local.settings.json*.nuget.props
-
-
-
-# Node.js*.nuget.targets[Ll]ogs/# Visual Studio
-
-node_modules/
-
-npm-debug.log*
-
-yarn-debug.log*
-
-yarn-error.log*# Test results.vs/
-
-
-
-# OS generated files[Tt]est[Rr]esult*/
-
-.DS_Store
-
-.DS_Store?[Bb]uild[Ll]og.*# User-specific files*.suo
-
-._*
-
-.Spotlight-V100
-
-.Trashes
-
-ehthumbs.db# OS generated files*.rsuser*.user
-
-Thumbs.db
-
-.DS_Store
-
-# Temporary files
-
-*.tmpThumbs.db*.userprefs*.userosscache
-
-*.temp
-
-
+*.nuget.targets
 
 # Test results
-
-TestResults/# Temporary files*.sln.docstates
-
 [Tt]est[Rr]esult*/
-
-[Bb]uild[Ll]og.**.tmp
-
-*.VisualState.xml
-
-TestResult.xml*.temp# Build results
-
+[Bb]uild[Ll]og.*
 nunit-*.xml
 
-*.log
+# VS Code
+.vscode/
 
-# Coverage reports
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-*.coverage*_i.c# User-specific files
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
 
-*.coveragexml
+# Temporary files
+*.tmp
+*.temp
 
-# Exclude GitHub and config directories
+# Test files and reports
+*test*.json
+*test*.ps1
+automated-test*.ps1
+azure-*-test*.ps1
+run-tests*.ps1
+test-script.ps1
+test-execution-report.md
+TESTING_DOCUMENTATION.md
+*.backup
+*test*.md
 
-# Exclude specific project files/folders that shouldn't be in repo
-
-.config/.config/*_p.c*.rsuser
-
+# Configuration directories
+.config/
 .github/
 
-*test*.json.github/
-
-*test*.ps1
-
-automated-test*.ps1*_h.h*.userprefs
-
-azure-*-test*.ps1
-
-run-tests*.ps1# Exclude test reports and scripts
-
-test-script.ps1
-
-test-execution-report.md*test*.json*.ilk
-
-TESTING_DOCUMENTATION.md
-
-*.backup*test*.ps1
-
-*test*.md*.meta# Mono auto generated files
-
-*.backup
+# Mono auto generated files
+mono_crash.*
 *.objmono_crash.*
 
 *.iobj

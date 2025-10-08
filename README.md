@@ -65,55 +65,144 @@ This project fulfills the requirements for CLDV7112 Cloud Development Project 1:
 - Azure Storage Account or Azure Storage Emulator
 - Visual Studio or VS Code
 
-### Configuration
-1. Copy the template files and rename them:
-   - Copy `appsettings.template.json` to `appsettings.json`
-   - Copy `appsettings.Development.template.json` to `appsettings.Development.json`
-   - Copy `AzureFunctions/local.settings.template.json` to `AzureFunctions/local.settings.json`
+## Configuration and Security 🔐
 
-2. Update the copied files with your actual Azure Storage connection strings:
+### Important Security Note
+**⚠️ All configuration files containing connection strings are excluded from version control for security purposes.**
+
+The following files are in `.gitignore` and must be created locally:
+- `appsettings.json`
+- `appsettings.Development.json`  
+- `appsettings.Production.json`
+- `AzureFunctions/local.settings.json`
+- `ST10129307_CLDV7112W_Project2.md` (submission document)
+
+### Configuration Setup
+
+#### 1. Main Application Configuration
+Create `appsettings.json` with the following structure:
 ```json
 {
   "ConnectionStrings": {
-    "AzureStorage": "your_azure_storage_connection_string_here",
-    "SqlDatabase": "your_sql_database_connection_string_here"
+    "AzureStorage": "DefaultEndpointsProtocol=https;AccountName=st10129307cldv;AccountKey=YOUR_STORAGE_KEY;EndpointSuffix=core.windows.net",
+    "SqlDatabase": "Server=tcp:st10129307abcstore.database.windows.net,1433;Initial Catalog=st10129307ABCStore;Persist Security Info=False;User ID=YOUR_USERNAME;Password=YOUR_PASSWORD;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;"
+  },
+  "Features": {
+    "UseAzureFunctions": true
+  },
+  "AzureFunctions": {
+    "BaseUrl": "https://st10129307-functions.azurewebsites.net"
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*"
+}
+```
+
+#### 2. Development Configuration  
+Create `appsettings.Development.json`:
+```json
+{
+  "ConnectionStrings": {
+    "AzureStorage": "UseDevelopmentStorage=true",
+    "SqlDatabase": "Server=(localdb)\\mssqllocaldb;Database=ABCStore;Trusted_Connection=true;MultipleActiveResultSets=true"
+  },
+  "Features": {
+    "UseAzureFunctions": false
+  },
+  "AzureFunctions": {
+    "BaseUrl": "http://localhost:7071"
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
   }
 }
 ```
 
-### Required Connection Strings for Local Development
-**Note:** The actual configuration files (`appsettings.json`, `appsettings.Development.json`, `AzureFunctions/local.settings.json`) are excluded from the repository for security. Use the provided template files to create your local configuration.
-
-#### Azure Storage Connection String Format:
-```
-DefaultEndpointsProtocol=https;AccountName=YOUR_ACCOUNT_NAME;AccountKey=YOUR_ACCOUNT_KEY;EndpointSuffix=core.windows.net
-```
-
-#### SQL Database Connection String Format:
-```
-Server=tcp:YOUR_SERVER.database.windows.net,1433;Initial Catalog=YOUR_DATABASE;Persist Security Info=False;User ID=YOUR_USERNAME;Password=YOUR_PASSWORD;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;
-```
-
-#### Azure Functions Local Settings:
-For the Azure Functions project, create `AzureFunctions/local.settings.json`:
+#### 3. Azure Functions Configuration
+Create `AzureFunctions/local.settings.json`:
 ```json
 {
   "IsEncrypted": false,
   "Values": {
-    "AzureWebJobsStorage": "YOUR_AZURE_STORAGE_CONNECTION_STRING",
-    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated"
+    "AzureWebJobsStorage": "DefaultEndpointsProtocol=https;AccountName=st10129307cldv;AccountKey=YOUR_STORAGE_KEY;EndpointSuffix=core.windows.net",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "AZURE_STORAGE_CONNECTION_STRING": "DefaultEndpointsProtocol=https;AccountName=st10129307cldv;AccountKey=YOUR_STORAGE_KEY;EndpointSuffix=core.windows.net"
   }
 }
 ```
 
-For development, you can use the Azure Storage Emulator:
-```json
-{
-  "ConnectionStrings": {
-    "AzureStorage": "UseDevelopmentStorage=true"
-  }
-}
+### Required Azure Resources
+
+#### Azure Storage Account Details
+- **Account Name:** `st10129307cldv`
+- **Resource Group:** `Default`
+- **Location:** `East US` (or your preferred region)
+- **Performance:** Standard
+- **Redundancy:** LRS (Locally Redundant Storage)
+- **Access Tier:** Hot
+
+**Storage Services Used:**
+- **Tables:** `customers`, `products`
+- **Blob Containers:** `products`, `documents`, `images`
+- **Queues:** `orders`, `order-processing`, `inventory-management`
+- **File Shares:** `logs`, `applicationlogs`
+
+#### Azure Functions App Details
+- **Name:** `st10129307-functions`
+- **URL:** `https://st10129307-functions.azurewebsites.net`
+- **Runtime:** .NET 8 Isolated
+- **OS:** Windows
+- **Hosting Plan:** Consumption (Serverless)
+
+**Deployed Functions:**
+- **Table Storage:** 5 functions (GetAllCustomers, GetCustomer, CreateCustomer, UpdateCustomer, DeleteCustomer)
+- **Blob Storage:** 4 functions (GetAllProducts, UploadProduct, DeleteProduct, GetProduct)
+- **Queue Storage:** 4 functions (SendOrder, ReceiveOrder, GetAllOrders, GetQueueStatus)
+- **File Storage:** 4 functions (GetAllLogs, UploadLog, DeleteLog, GetLog)
+- **Utility:** 1 function (HelloWorld for health checks)
+
+#### Azure App Service Details
+- **Name:** `st10129307`
+- **URL:** `http://st10129307.azurewebsites.net`
+- **Runtime:** .NET 9
+- **OS:** Windows
+- **Pricing Tier:** Free F1
+
+### Environment Variables for Production
+When deploying to Azure App Service, configure these application settings:
+
 ```
+ConnectionStrings__AzureStorage = "Your Azure Storage connection string"
+ConnectionStrings__SqlDatabase = "Your SQL Database connection string" 
+Features__UseAzureFunctions = true
+AzureFunctions__BaseUrl = "https://st10129307-functions.azurewebsites.net"
+```
+
+### Security Best Practices Applied
+1. ✅ **Configuration files excluded from Git**
+2. ✅ **Submission documents excluded from Git**
+3. ✅ **Template files provided for setup**
+4. ✅ **Environment-specific configurations**
+5. ✅ **Azure Managed Identity ready** (can be enabled for production)
+6. ✅ **Connection strings stored in Azure App Service settings**
+
+### Getting Your Connection Strings
+
+#### From Azure Portal:
+1. **Storage Account:** 
+   - Navigate to your storage account → Access Keys → Copy connection string
+2. **SQL Database:**
+   - Navigate to your database → Connection strings → Copy ADO.NET string
+3. **Functions App:**
+   - Already configured through Azure deployment
 
 ### Running the Application
 1. Clone the repository
