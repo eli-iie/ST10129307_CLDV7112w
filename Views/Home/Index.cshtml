@@ -1,0 +1,82 @@
+@{
+    ViewData["Title"] = "Azure Storage Solution Dashboard";
+}
+
+<div class="jumbotron bg-primary text-white p-5 rounded mb-4">
+    <div class="container">
+        <h1 class="display-4">Azure Storage Solution</h1>
+        <p class="lead">CLDV7112 Project 1 - Comprehensive Azure Storage Services Integration</p>
+        <p class="mb-0">Demonstrating Table Storage, Blob Storage, Queue Storage, and File Storage</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="display-1 text-primary mb-3">📋</div>
+                <h5 class="card-title">Table Storage</h5>
+                <p class="card-text">Manage customer data using Azure Table Storage with structured NoSQL data.</p>
+                <a href="@Url.Action("Index", "Customers")" class="btn btn-primary">View Customers</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="display-1 text-success mb-3">☁️</div>
+                <h5 class="card-title">Blob Storage</h5>
+                <p class="card-text">Store and manage product images using Azure Blob Storage for scalable file storage.</p>
+                <a href="@Url.Action("Index", "Products")" class="btn btn-success">View Products</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="display-1 text-warning mb-3">📋</div>
+                <h5 class="card-title">Queue Storage</h5>
+                <p class="card-text">Process order messages asynchronously using Azure Queue Storage for reliable messaging.</p>
+                <a href="@Url.Action("Index", "Orders")" class="btn btn-warning">View Orders</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <div class="display-1 text-info mb-3">📁</div>
+                <h5 class="card-title">File Storage</h5>
+                <p class="card-text">Store and share log files using Azure File Storage for traditional file sharing.</p>
+                <a href="@Url.Action("Index", "Logs")" class="btn btn-info">View Logs</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Project Information</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">Project:</dt>
+                    <dd class="col-sm-9">CLDV7112 Project 1 - Azure Storage Solution</dd>
+                    
+                    <dt class="col-sm-3">Student:</dt>
+                    <dd class="col-sm-9">ST10129307</dd>
+                    
+                    <dt class="col-sm-3">Technologies:</dt>
+                    <dd class="col-sm-9">ASP.NET Core MVC, Azure Table Storage, Azure Blob Storage, Azure Queue Storage, Azure File Storage</dd>
+                    
+                    <dt class="col-sm-3">Deployment:</dt>
+                    <dd class="col-sm-9">st10129307.azurewebsites.net</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,103 @@
+@model Product
+
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-box-open"></i> Product Details
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                            {
+                                <div class="text-center mb-3">
+                                    <img src="@Model.ImageUrl" alt="@Model.Name" class="img-fluid rounded" style="max-height: 300px;" />
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="text-center mb-3">
+                                    <div class="bg-light p-4 rounded">
+                                        <i class="fas fa-image fa-3x text-muted"></i>
+                                        <p class="text-muted mt-2">No image available</p>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table table-borderless">
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Product ID:</strong></td>
+                                        <td>@Model.Id</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Name:</strong></td>
+                                        <td>@Model.Name</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Description:</strong></td>
+                                        <td>@Model.Description</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Price:</strong></td>
+                                        <td><span class="badge badge-success">@Model.Price.ToString("C")</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Upload Date:</strong></td>
+                                        <td>@Model.UploadDate.ToString("yyyy-MM-dd HH:mm")</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="btn-group" role="group">
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to List
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+                            <i class="fas fa-trash"></i> Delete
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-cloud"></i> Azure Blob Storage Info
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">
+                        This product is stored in Azure Blob Storage, providing:
+                    </p>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check text-success"></i> Scalable file storage</li>
+                        <li><i class="fas fa-check text-success"></i> Global accessibility</li>
+                        <li><i class="fas fa-check text-success"></i> Metadata management</li>
+                        <li><i class="fas fa-check text-success"></i> Secure access control</li>
+                    </ul>
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <small class="text-muted">
+                            <strong>Blob URL:</strong><br>
+                            <span style="word-break: break-all;">@Model.ImageUrl</span>
+                        </small>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

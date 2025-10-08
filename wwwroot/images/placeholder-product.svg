@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200">
+  <rect width="300" height="200" fill="#f8f9fa" stroke="#dee2e6" stroke-width="2"/>
+  <text x="150" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#6c757d">Product Image</text>
+  <text x="150" y="115" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#6c757d">Uploaded to Azure Blob Storage</text>
+  <text x="150" y="135" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#6c757d">(Network connectivity issue)</text>
+</svg>

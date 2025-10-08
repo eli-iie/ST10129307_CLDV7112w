@@ -1,0 +1,88 @@
+@{
+    ViewData["Title"] = "File Management";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <h2>File Management Dashboard</h2>
+            <p class="text-muted">Upload and manage files across Azure Blob Storage and File Storage</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-image"></i> Image Upload
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p>Upload images to Azure Blob Storage for products and content.</p>
+                    <a asp-action="UploadImage" class="btn btn-primary">
+                        <i class="fas fa-upload"></i> Upload Image
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-file"></i> Document Upload
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p>Upload documents and files to Azure Blob Storage.</p>
+                    <a asp-action="UploadDocument" class="btn btn-info">
+                        <i class="fas fa-upload"></i> Upload Document
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-file-alt"></i> Log File Upload
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p>Upload log files to Azure File Storage for application logging.</p>
+                    <a asp-action="UploadLogFile" class="btn btn-success">
+                        <i class="fas fa-upload"></i> Upload Log File
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="btn-group me-2" role="group" aria-label="File actions">
+                        <a asp-action="ListImages" class="btn btn-outline-primary">
+                            <i class="fas fa-images"></i> View All Images
+                        </a>
+                        <a asp-action="ListDocuments" class="btn btn-outline-info">
+                            <i class="fas fa-folder"></i> View All Documents
+                        </a>
+                        <a asp-action="ListLogFiles" class="btn btn-outline-success">
+                            <i class="fas fa-list"></i> View Log Files
+                        </a>
+                    </div>
+                    <a asp-controller="Home" asp-action="CreateSampleData" class="btn btn-secondary">
+                        <i class="fas fa-database"></i> Create Sample Files
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
